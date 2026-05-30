@@ -1,0 +1,35 @@
+# De-workspaced for standalone public publication (OSS launch).
+# Source: nido monorepo crates/nido-graphrag (internal Gitea remains dev origin).
+# Workspace package fields inlined; dep versions + FEATURES copied exactly
+# from [workspace.dependencies] -> correct-by-construction.
+[package]
+name = "nido-graphrag"
+description = "Knowledge graph builder from seed text -- entity extraction, relation classification, petgraph persistence"
+version = "0.1.0-alpha.1"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+repository = "https://github.com/nash87/nido-graphrag"
+authors = ["Florian Schulz"]
+readme = "README.md"
+publish = true
+
+[package.metadata.cargo-machete]
+ignored = ["async-trait", "thiserror", "tracing"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+anyhow = { version = "1" }
+thiserror = { version = "1" }
+tracing = { version = "0.1" }
+async-trait = { version = "0.1" }
+tokio = { version = "1.40", features = ["full"] }
+petgraph = { version = "0.7", features = ["serde-1"] }
+clap = { version = "4.5", features = ["derive", "cargo"] }
+toml = { version = "0.8" }
+dirs = { version = "6" }
+
+[dev-dependencies]
+tokio = { version = "1.40", features = ["full"] }
+tempfile = { version = "3" }
