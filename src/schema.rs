@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! Idempotent DDL for the fop-graphrag persistence layer.
+//! Idempotent DDL for the nido-graphrag persistence layer.
 
 /// SQL to create the `sim_graph_node` table and its indexes.
 pub const CREATE_NODE_TABLE: &str = r#"
